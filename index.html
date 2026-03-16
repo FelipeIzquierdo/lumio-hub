@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMIO | Project OS Hub (Español Detallado)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800;900&family=Rajdhani:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --neon-primary: #BFFF04;
+            /* Volt Green - Acción */
+            --neon-secondary: #00F0FF;
+            /* Cyan - Datos */
+            --neon-alert: #FF0055;
+            /* Red - Bloqueo */
+            --neon-purple: #9D00FF;
+            /* Purple - AI */
+            --neon-orange: #FF9E00;
+            /* Orange - Nutrition */
+            --bg-dark: #050505;
+            --card-bg: #0F0F11;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #E2E8F0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(191, 255, 4, 0.03) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(157, 0, 255, 0.03) 0%, transparent 40%);
+        }
+
+        h1,
+        h2,
+        h3,
+        .lumio-font {
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        .tech-font {
+            font-family: 'Rajdhani', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .glass-panel {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            backdrop-filter: blur(20px);
+            transition: all 0.3s ease;
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .status-pill {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .pill-done {
+            background: rgba(191, 255, 4, 0.1);
+            color: var(--neon-primary);
+            border: 1px solid rgba(191, 255, 4, 0.2);
+        }
+
+        .pill-todo {
+            background: rgba(255, 255, 255, 0.05);
+            color: #64748B;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .pill-wip {
+            background: rgba(0, 240, 255, 0.1);
+            color: var(--neon-secondary);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+        }
+
+        .pill-ai {
+            background: rgba(157, 0, 255, 0.1);
+            color: var(--neon-purple);
+            border: 1px solid rgba(157, 0, 255, 0.2);
+        }
+
+        .pill-nutri {
+            background: rgba(255, 158, 0, 0.1);
+            color: var(--neon-orange);
+            border: 1px solid rgba(255, 158, 0, 0.2);
+        }
+
+        .integration-grid {
+            display: grid;
+            grid-template-columns: 2fr 1.5fr 1.5fr 1fr;
+            gap: 1px;
+            background: var(--border-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .int-cell {
+            background: var(--card-bg);
+            padding: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .tree-line {
+            border-left: 1px dashed rgba(255, 255, 255, 0.2);
+            padding-left: 20px;
+            margin-left: 10px;
+            position: relative;
+        }
+
+        .tree-line::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 12px;
+            width: 15px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 3px;
+        }
+
+        .tab-active {
+            color: var(--neon-primary);
+            border-bottom: 2px solid var(--neon-primary);
+        }
+    </style>
+</head>
+
+<body class="p-6 md:p-12 max-w-[1800px] mx-auto">
+
+    <!-- HEADER -->
+    <header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 mb-16">
+        <div>
+            <div class="flex items-center gap-4 mb-2">
+                <div
+                    class="w-12 h-12 bg-[#BFFF04] rounded-lg flex items-center justify-center shadow-[0_0_30px_rgba(191,255,4,0.2)]">
+                    <i data-lucide="zap" class="text-black w-8 h-8 fill-current"></i>
+                </div>
+                <div>
+                    <h1 class="text-5xl font-black italic tracking-tighter leading-none">LUMIO <span
+                            class="text-[#BFFF04]">OS</span></h1>
+                    <p class="text-xs tech-font text-slate-500 tracking-[0.3em]">VERSION 1.1.0-BETA build.2026.03.15</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex gap-4">
+            <div class="glass-panel px-6 py-4 min-w-[200px] border-l-4 border-l-[#BFFF04]">
+                <p class="text-[10px] tech-font text-slate-500 mb-1">PROGRESO TÉCNICO</p>
+                <div class="flex items-center gap-3">
+                    <span class="text-3xl font-black text-white">75<span class="text-sm text-slate-500">%</span></span>
+                    <div class="w-full h-1 bg-white/10 rounded-full">
+                        <div class="h-full bg-[#BFFF04]" style="width: 75%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-panel px-6 py-4 min-w-[200px] border-l-4 border-l-purple-500">
+                <p class="text-[10px] tech-font text-slate-500 mb-1">PROYECCIÓN IA</p>
+                <div class="flex items-center gap-3">
+                    <span class="text-3xl font-black text-white">15<span class="text-sm text-slate-500">%</span></span>
+                    <div class="w-full h-1 bg-white/10 rounded-full">
+                        <div class="h-full bg-purple-500" style="width: 15%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav
+        class="flex gap-8 border-b border-white/10 mb-12 sticky top-0 bg-[#050505]/90 backdrop-blur-xl z-50 pt-4 overflow-x-auto">
+        <a href="#vision"
+            class="pb-4 text-sm font-bold text-white hover:text-[#BFFF04] transition-colors tab-active whitespace-nowrap">VISIÓN
+            360°</a>
+        <a href="#data-model"
+            class="pb-4 text-sm font-bold text-slate-500 hover:text-[#BFFF04] transition-colors whitespace-nowrap">MODELO
+            DE DATOS</a>
+        <a href="#modules"
+            class="pb-4 text-sm font-bold text-slate-500 hover:text-[#BFFF04] transition-colors whitespace-nowrap">ECOSISTEMA
+            & TECNOLOGÍA</a>
+        <a href="#future"
+            class="pb-4 text-sm font-bold text-slate-500 hover:text-[#BFFF04] transition-colors whitespace-nowrap">FUTURO
+            (IA & SOCIAL)</a>
+        <a href="#tasks"
+            class="pb-4 text-sm font-bold text-slate-500 hover:text-[#BFFF04] transition-colors whitespace-nowrap">ROADMAP
+            HISTÓRICO & FUTURO</a>
+        <a href="#themes"
+            class="pb-4 text-sm font-bold text-slate-500 hover:text-[#BFFF04] transition-colors whitespace-nowrap">🎨 TEMAS</a>
+        <a href="#source"
+            class="pb-4 text-sm font-bold text-slate-500 hover:text-[#BFFF04] transition-colors whitespace-nowrap">📂 SOURCE CODE</a>
+    </nav>
+
+    <main class="space-y-32">
+
+        <!-- VISIÓN GENERAL -->
+        <section id="vision" class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <div>
+                <h2 class="text-3xl font-black mb-6 text-white flex items-center gap-3">
+                    <span class="w-3 h-8 bg-[#BFFF04]"></span>
+                    FITNESS OPERATING SYSTEM
+                </h2>
+                <p class="text-lg text-slate-300 leading-relaxed mb-6">
+                    Lumio no es una simple aplicación de registro. Es una <strong>Plataforma de Optimización
+                        Biomecánica</strong>.
+                </p>
+                <p class="text-slate-400 mb-8 leading-relaxed">
+                    A diferencia de competidores que solo cuentan repeticiones, Lumio introduce un modelo de datos
+                    profundo que entiende el <strong>Tempo</strong> (TUT),
+                    la <strong>Unilateralidad</strong> y la <strong>Carga Cognitiva</strong>.
+                </p>
+
+                <h3 class="text-xl font-bold text-white mb-4">Métricas del Proyecto</h3>
+                <div class="grid grid-cols-4 gap-4 mb-8">
+                    <div class="bg-white/5 p-4 rounded text-center">
+                        <div class="text-2xl font-black text-[#BFFF04]">3</div>
+                        <div class="text-[10px] text-slate-500 uppercase">Portales Conectados</div>
+                    </div>
+                    <div class="bg-white/5 p-4 rounded text-center">
+                        <div class="text-2xl font-black text-cyan-400">35+</div>
+                        <div class="text-[10px] text-slate-500 uppercase">Endpoints API</div>
+                    </div>
+                    <div class="bg-white/5 p-4 rounded text-center">
+                        <div class="text-2xl font-black text-purple-500">20+</div>
+                        <div class="text-[10px] text-slate-500 uppercase">Pantallas UI</div>
+                    </div>
+                    <div class="bg-white/5 p-4 rounded text-center">
+                        <div class="text-2xl font-black text-emerald-400">8</div>
+                        <div class="text-[10px] text-slate-500 uppercase">Backend Modules</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-panel p-8 border border-white/10 relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-[#BFFF04]/5 to-transparent pointer-events-none">
+                </div>
+                <h3 class="tech-font text-white mb-6 border-b border-white/10 pb-4">ARQUITECTURA DEL SISTEMA</h3>
+                <div class="space-y-4 text-sm font-mono text-slate-400">
+                    <div class="flex items-center gap-3">
+                        <span class="text-[#BFFF04]">[CORE]</span>
+                        <span>Spring Boot Modular Monolith (Kotlin)</span>
+                    </div>
+                    <div class="pl-6 border-l border-white/10 space-y-2">
+                        <p class="flex items-center gap-2"><i data-lucide="arrow-right" class="w-3 h-3"></i>
+                            lumio-identity (JWT + Social Auth + Profile Sync)</p>
+                        <p class="flex items-center gap-2"><i data-lucide="arrow-right" class="w-3 h-3"></i>
+                            lumio-training (Domain Logic)</p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-4">
+                        <span class="text-cyan-400">[CLIENT]</span>
+                        <span>Flutter Feature-First Architecture</span>
+                    </div>
+                    <div class="pl-6 border-l border-white/10 space-y-2">
+                        <p class="flex items-center gap-2"><i data-lucide="smartphone" class="w-3 h-3"></i> Athlete
+                            Mobile App</p>
+                        <p class="flex items-center gap-2"><i data-lucide="monitor" class="w-3 h-3"></i> Coach Web
+                            Dashboard</p>
+                        <p class="flex items-center gap-2"><i data-lucide="shield" class="w-3 h-3"></i> Admin Control
+                            Tower</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODELO DE DATOS -->
+        <section id="data-model">
+            <h2 class="text-3xl font-black mb-8 text-white flex items-center gap-3">
+                <span class="w-3 h-8 bg-purple-500"></span>
+                EL CEREBRO: MODELO DE DATOS
+            </h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Data Structure Visualization -->
+                <div class="glass-panel p-8">
+                    <h3 class="tech-font text-slate-500 mb-6">JERARQUÍA DE ENTIDADES</h3>
+                    <div class="text-sm font-mono text-slate-300 space-y-4">
+                        <!-- Client -->
+                        <div class="flex items-center gap-2 font-bold text-white">
+                            <i data-lucide="user" class="text-cyan-400 w-4 h-4"></i> User (Entity)
+                        </div>
+                        <div class="ml-4 mt-1 text-xs text-slate-500 mb-2">
+                            ↳ id: UUID (Primary Key)<br>
+                            ↳ role: <span class="text-[#BFFF04]">ATHLETE | COACH | ADMIN</span><br>
+                            ↳ biometrics: { height: 180cm, weight: 85kg }<br>
+                            ↳ preferences: { theme: 'DARK', language: 'ES' }
+                        </div>
+
+                        <!-- Assigned Workout -->
+                        <div class="tree-line">
+                            <span class="text-[#BFFF04] font-bold">AssignedWorkout</span> <span
+                                class="text-slate-500">// La tarea asignada</span>
+                            <div class="ml-4 mt-1 text-xs text-slate-500">
+                                ↳ targetWeekStartDate: LocalDate<br>
+                                ↳ status: COMPLETE | PENDING | SKIPPED
+                            </div>
+                        </div>
+
+                        <!-- Workout Plan -->
+                        <div class="tree-line ml-8">
+                            <span class="text-purple-400 font-bold">WorkoutPlan</span> <span class="text-slate-500">//
+                                La receta (Rutina)</span>
+                            <div class="ml-4 mt-1 text-xs text-slate-500">
+                                ↳ name: "Upper Hypertrophy A"<br>
+                                ↳ programType: STRENGTH | HYPERTROPHY | ENDURANCE<br>
+                                ↳ difficulty: BEGINNER | INTERMEDIATE | ADVANCED
+                            </div>
+                        </div>
+
+                        <!-- Exercise Slot -->
+                        <div class="tree-line ml-16">
+                            <span class="text-white font-bold">WorkoutExercise</span> <span class="text-slate-500">// El
+                                ingrediente</span>
+                            <div class="ml-4 mt-1 text-xs text-slate-500">
+                                ↳ exerciseId: Long (Ref to Ontology)<br>
+                                ↳ <span class="text-cyan-400">ExerciseOntology</span>: { name: "Bench Press", muscle:
+                                "CHEST", equipment: "BARBELL" }<br>
+                                ↳ sets: 3, reps: 10, tempo: "3-0-1-0"<br>
+                                ↳ notes: "Focus on eccentric control"
+                            </div>
+                        </div>
+
+                        <!-- Session Execution -->
+                        <div class="tree-line mt-6 border-l-cyan-400">
+                            <span class="text-cyan-400 font-bold">WorkoutSession (Historical)</span> <span
+                                class="text-slate-500">// La ejecución real</span>
+                            <div class="ml-4 mt-1 text-xs text-slate-500">
+                                ↳ startedAt: Timestamp, endedAt: Timestamp<br>
+                                ↳ duration: PlaybackTime (ms)<br>
+                                ↳ rpe: 1-10 (Subjetive Load)<br>
+                                ↳ <span class="text-[#BFFF04]">SessionSet[]: { weight: 100kg, reps: 10, failure: true
+                                    }</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ontology Explanation -->
+                <div class="space-y-6">
+                    <div class="glass-panel p-6 border-l-4 border-l-[#BFFF04]">
+                        <h4 class="font-black text-lg mb-2">1. Variable TEMPO (TUT)</h4>
+                        <p class="text-sm text-slate-400 mb-3">Lumio es el único OS que trata el tempo como ciudadano de
+                            primera clase.</p>
+                        <div class="bg-black/40 p-3 rounded font-mono text-xs text-[#BFFF04]">
+                            Format: "3-0-1-0"<br>
+                            3s Excéntrica (Bajada) - Daño Muscular<br>
+                            0s Pausa<br>
+                            1s Concéntrica (Subida) - Potencia<br>
+                            0s Isométrica
+                        </div>
+                    </div>
+                    <div class="glass-panel p-6 border-l-4 border-l-cyan-400">
+                        <h4 class="font-black text-lg mb-2">2. Unilateralidad Profunda</h4>
+                        <p class="text-sm text-slate-400 mb-3">Tracking de asimetrías izquierda/derecha nativo en la DB.
+                        </p>
+                        <div class="bg-black/40 p-3 rounded font-mono text-xs text-cyan-400">
+                            isUnilateral: true<br>
+                            set_1_L: 12.5kg x 10<br>
+                            set_1_R: 12.5kg x 8 (⚠️ Weak Side Detected)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ECOSISTEMA Y MODULOS (RESTORED DETAILED VIEW) -->
+        <section id="modules">
+            <h2 class="text-3xl font-black mb-8 text-white flex items-center gap-3">
+                <span class="w-3 h-8 bg-cyan-400"></span>
+                ECOSISTEMA DE APLICACIONES & ESTADO DETALLADO
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <!-- ATHLETE -->
+                <div class="glass-panel p-0 overflow-hidden border-t-4 border-t-cyan-400 flex flex-col h-full">
+                    <div class="p-6 bg-cyan-400/5 border-b border-white/5 flex justify-between items-center">
+                        <div>
+                            <h3 class="text-xl font-black italic">ATHLETE APP</h3>
+                            <p class="text-xs text-cyan-400/70 mt-1 tech-font">FLUTTER MOBILE • 15 SCREENS</p>
+                        </div>
+                        <span class="status-pill pill-done">LIVE</span>
+                    </div>
+                    <div class="p-6 space-y-4 flex-grow">
+                        <ul class="space-y-3 text-sm text-slate-300">
+                            <li class="flex items-center gap-2"><i data-lucide="home" class="text-cyan-400 w-4 h-4"></i>
+                                <strong>Home:</strong> Dashboard, Stats, Weekly Compliance, AI Advisor
+                            </li>
+                            <li class="flex items-center gap-2"><i data-lucide="dumbbell"
+                                    class="text-cyan-400 w-4 h-4"></i> <strong>Training:</strong> Program View, Weekly
+                                Schedule, Environment Selector</li>
+                            <li class="flex items-center gap-2"><i data-lucide="play" class="text-cyan-400 w-4 h-4"></i>
+                                <strong>Player:</strong> LiveWorkout, SetTracker, Wakelock, Superset Support
+                            </li>
+                            <li class="flex items-center gap-2"><i data-lucide="bot" class="text-cyan-400 w-4 h-4"></i>
+                                <strong>AI:</strong> Chat Coach (OpenAI), Plan Generator, Session Motivation
+                            </li>
+                            <li class="flex items-center gap-2"><i data-lucide="user" class="text-cyan-400 w-4 h-4"></i>
+                                <strong>Profile:</strong> Biometrics, Progress Charts, Measurements
+                            </li>
+                            <li class="flex items-center gap-2"><i data-lucide="palette" class="text-cyan-400 w-4 h-4"></i>
+                                <strong>Themes:</strong> 6 Paletas + Dark/Light Mode + Cambio en tiempo real
+                            </li>
+                            <li class="flex items-center gap-2"><i data-lucide="users"
+                                    class="text-cyan-400 w-4 h-4"></i> <strong>Social:</strong> Community Feed (⚠️ Mock
+                                estático)</li>
+                            <li class="flex items-center gap-2"><i data-lucide="shield"
+                                    class="text-cyan-400 w-4 h-4"></i> <strong>Auth:</strong> Login, Register,
+                                Onboarding Wizard, JWT + Social</li>
+                            <li class="flex items-center gap-2"><i data-lucide="refresh-cw"
+                                    class="text-cyan-400 w-4 h-4"></i> <strong>Infra:</strong> Dio Interceptors, Hive
+                                Offline, Background Sync</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- COACH -->
+                <div class="glass-panel p-0 overflow-hidden border-t-4 border-t-[#BFFF04] flex flex-col h-full">
+                    <div class="p-6 bg-[#BFFF04]/5 border-b border-white/5 flex justify-between items-center">
+                        <div>
+                            <h3 class="text-xl font-black italic text-[#BFFF04]">COACH COMMAND</h3>
+                            <p class="text-xs text-[#BFFF04]/70 mt-1 tech-font">FLUTTER WEB • 6 SCREENS</p>
+                        </div>
+                        <span class="status-pill pill-done">BETA</span>
+                    </div>
+                    <div class="p-6 space-y-4 flex-grow">
+                        <ul class="space-y-3 text-sm text-slate-300">
+                            <li class="flex items-center gap-2"><i data-lucide="layout-grid"
+                                    class="text-[#BFFF04] w-4 h-4"></i> <strong>Dashboard:</strong> ComplianceGrid,
+                                ClientCards, Overview</li>
+                            <li class="flex items-center gap-2"><i data-lucide="move"
+                                    class="text-[#BFFF04] w-4 h-4"></i> <strong>Builder:</strong> RoutineBuilder con
+                                Drag & Drop</li>
+                            <li class="flex items-center gap-2"><i data-lucide="users"
+                                    class="text-[#BFFF04] w-4 h-4"></i> <strong>Clients:</strong> Lista con
+                                Active/Archived + AssignRoutineDialog</li>
+                            <li class="flex items-center gap-2"><i data-lucide="radar"
+                                    class="text-[#BFFF04] w-4 h-4"></i> <strong>Compliance:</strong> ComplianceRadar
+                                Widget</li>
+                            <li class="flex items-center gap-2"><i data-lucide="bell"
+                                    class="text-slate-500 w-4 h-4"></i> <strong>Nudges:</strong> ⚠️ Endpoint mock (sin
+                                FCM real)</li>
+                            <li class="flex items-center gap-2"><i data-lucide="bar-chart-2"
+                                    class="text-slate-500 w-4 h-4"></i> <strong>Analytics:</strong> ❌ Pendiente</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- ADMIN -->
+                <div class="glass-panel p-0 overflow-hidden border-t-4 border-t-purple-500 flex flex-col h-full">
+                    <div class="p-6 bg-purple-500/5 border-b border-white/5 flex justify-between items-center">
+                        <div>
+                            <h3 class="text-xl font-black italic text-purple-400">ADMIN TOWER</h3>
+                            <p class="text-xs text-purple-400/70 mt-1 tech-font">FLUTTER WEB • 5 SCREENS</p>
+                        </div>
+                        <span class="status-pill pill-done">LIVE</span>
+                    </div>
+                    <div class="p-6 space-y-4 flex-grow">
+                        <ul class="space-y-3 text-sm text-slate-300">
+                            <li class="flex items-center gap-2"><i data-lucide="layout-dashboard"
+                                    class="text-purple-400 w-4 h-4"></i> <strong>Dashboard:</strong> KPI Overview (⚠️
+                                datos mock)</li>
+                            <li class="flex items-center gap-2"><i data-lucide="database"
+                                    class="text-purple-400 w-4 h-4"></i> <strong>Ontology:</strong> ExerciseListScreen
+                                (CRUD completo)</li>
+                            <li class="flex items-center gap-2"><i data-lucide="edit-3"
+                                    class="text-purple-400 w-4 h-4"></i> <strong>Editor:</strong> ExerciseFormScreen
+                                (Fields Validation)</li>
+                            <li class="flex items-center gap-2"><i data-lucide="users"
+                                    class="text-purple-400 w-4 h-4"></i> <strong>Users:</strong> UserListScreen + Role
+                                Management</li>
+                            <li class="flex items-center gap-2"><i data-lucide="lock"
+                                    class="text-purple-400 w-4 h-4"></i> <strong>Security:</strong> AdminLayoutScreen
+                                (RBAC Guard)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FUTURO -->
+        <section id="future">
+            <h2 class="text-3xl font-black mb-8 text-white flex items-center gap-3">
+                <span class="w-3 h-8 bg-purple-600"></span>
+                ROADMAP FUTURO (PROYECTADO)
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- AI AGENT -->
+                <div
+                    class="glass-panel p-6 border-t-2 border-t-purple-500 h-full flex flex-col group hover:bg-purple-500/5 transition-all">
+                    <div
+                        class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="bot" class="text-purple-400 w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-black text-lg mb-2 text-white">1. AI COACH AGENT</h3>
+                    <p class="text-[11px] text-slate-400 leading-relaxed mb-4 flex-grow">
+                        <strong>Brain:</strong> LLM Integration (OpenAI/Anthropic).<br>
+                        <strong>Logic:</strong> Análisis de biometría + historial de carga para ajustes en tiempo
+                        real.<br>
+                        <strong>Experience:</strong> Feedback post-sesión y generación de rutinas adaptativas.
+                    </p>
+                    <span class="status-pill pill-ai self-start">PHASE 10 • Q3 2026</span>
+                </div>
+                <!-- SOCIAL -->
+                <div
+                    class="glass-panel p-6 border-t-2 border-t-cyan-500 h-full flex flex-col group hover:bg-cyan-500/5 transition-all">
+                    <div
+                        class="w-10 h-10 bg-cyan-500/20 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="users" class="text-cyan-400 w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-black text-lg mb-2 text-white">2. SOCIAL CLANS</h3>
+                    <p class="text-[11px] text-slate-400 leading-relaxed mb-4 flex-grow">
+                        <strong>Social:</strong> Feed global de PRs y Clanes.<br>
+                        <strong>Gamify:</strong> Retos PvP (Quien quema más calorías esta semana).<br>
+                        <strong>Incentive:</strong> Badges dinámicos y ranking mundial.
+                    </p>
+                    <span class="status-pill pill-wip self-start">PHASE 11 • Q4 2026</span>
+                </div>
+                <!-- NUTRITION -->
+                <div
+                    class="glass-panel p-6 border-t-2 border-t-orange-500 h-full flex flex-col group hover:bg-orange-500/5 transition-all">
+                    <div
+                        class="w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="apple" class="text-orange-400 w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-black text-lg mb-2 text-white">3. NUTRITION SYNC</h3>
+                    <p class="text-[11px] text-slate-400 leading-relaxed mb-4 flex-grow">
+                        <strong>Sync:</strong> Macros automáticos basados en el TUT del día.<br>
+                        <strong>Advisor:</strong> Recomendación inteligente de suplementos.<br>
+                        <strong>Tracker:</strong> Log de comidas vía Scan IA.
+                    </p>
+                    <span class="status-pill pill-nutri self-start">PHASE 12 • 2027</span>
+                </div>
+                <!-- VISUAL -->
+                <div
+                    class="glass-panel p-6 border-t-2 border-t-emerald-500 h-full flex flex-col group hover:bg-emerald-500/5 transition-all">
+                    <div
+                        class="w-10 h-10 bg-emerald-500/20 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="credit-card" class="text-emerald-400 w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-black text-lg mb-2 text-white">4. FINTECH TIERS</h3>
+                    <p class="text-[11px] text-slate-400 leading-relaxed mb-4 flex-grow">
+                        <strong>Model:</strong> Freemium con Quotas de IA.<br>
+                        <strong>Admin:</strong> Gestión de pagos y suscripciones.<br>
+                        <strong>Business:</strong> Marketplace de entrenadores certificados.
+                    </p>
+                    <span class="status-pill pill-todo self-start">PHASE 13 • ROBUST</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROADMAP DETALLADO HISTÓRICO Y FUTURO -->
+        <section id="tasks">
+            <h2 class="text-3xl font-black mb-8 text-white flex items-center gap-3">
+                <span class="w-3 h-8 bg-white"></span>
+                LISTADO MAESTRO COMPLETO (HISTÓRICO + FUTURO)
+            </h2>
+
+            <div class="integration-grid">
+                <!-- Headers -->
+                <div class="int-cell text-[10px] font-bold text-slate-500 tracking-widest uppercase">TAREA / FEATURE
+                </div>
+                <div class="int-cell text-[10px] font-bold text-slate-500 tracking-widest uppercase text-center">BACKEND
+                    API</div>
+                <div class="int-cell text-[10px] font-bold text-slate-500 tracking-widest uppercase text-center">
+                    FRONTEND UX</div>
+                <div class="int-cell text-[10px] font-bold text-slate-500 tracking-widest uppercase text-center">ESTADO
+                </div>
+
+                <!-- PHASE 0: SETUP -->
+                <div class="int-cell col-span-4 bg-slate-800 text-slate-300 font-bold text-xs p-2">FASE 0: SETUP &
+                    FUNDAMENTOS (COMPLETADO)</div>
+                <div class="int-cell text-sm font-bold text-white pl-8 border-l-2 border-slate-600">Configuración Docker
+                </div>
+                <div class="int-cell text-xs font-mono text-slate-400 text-center">docker-compose.yml (Postgres 15)
+                </div>
+                <div class="int-cell text-xs text-center text-slate-400">Volume Persistence</div>
+                <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                <div class="int-cell text-sm font-bold text-white pl-8 border-l-2 border-slate-600">Estructura Monolito
+                    Modular</div>
+                <div class="int-cell text-xs font-mono text-slate-400 text-center">:lumio-data, :lumio-training</div>
+                <div class="int-cell text-xs text-center text-slate-400">Hexagonal Arch Basics</div>
+                <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                <!-- PHASE 1-5: CORE -->
+                <div class="int-cell col-span-4 bg-[#BFFF04]/10 text-[#BFFF04] font-bold text-xs p-2 mt-4">FASES 1-5:
+                    CORE SYSTEM (COMPLETADO)</div>
+
+                <div class="int-cell text-sm font-bold text-white pl-8 border-l-2 border-[#BFFF04]">Auth & Identity
+                    (JWT)</div>
+                <div class="int-cell text-xs font-mono text-slate-400 text-center">POST /auth/login, /auth/refresh</div>
+                <div class="int-cell text-xs text-center text-slate-400">Standard Email/Password, TokenStorage (Hive)
+                </div>
+                <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                <div class="int-cell text-sm font-bold text-white pl-8 border-l-2 border-[#BFFF04]">Social Auth &
+                    Bio-Sync</div>
+                <div class="int-cell text-xs font-mono text-slate-400 text-center">POST /auth/social (Google, FB)</div>
+                <div class="int-cell text-xs text-center text-slate-400">FB Scopes (Gender/Age), Google Sign-In, Android
+                    Fixes</div>
+                <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                <div class="int-cell text-sm font-bold text-white pl-8 border-l-2 border-[#BFFF04]">Ontology Management
+                </div>
+                <div class="int-cell text-xs font-mono text-slate-400 text-center">GET/POST /admin/exercises</div>
+                <div class="int-cell text-xs text-center text-slate-400">ExerciseListScreen, ExerciseFormScreen</div>
+                <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                <div class="int-cell text-sm font-bold text-white pl-8 border-l-2 border-[#BFFF04]">Coach Dashboard
+                    (Clientes)</div>
+                <div class="int-cell text-xs font-mono text-slate-400 text-center">GET /coach/clients/overview</div>
+                <div class="int-cell text-xs text-center text-slate-400">CoachDashboardScreen, ClientCard</div>
+                <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                <div class="int-cell text-sm font-bold text-white pl-8 border-l-2 border-[#BFFF04]">Routine Builder
+                    Logic</div>
+                <div class="int-cell text-xs font-mono text-slate-400 text-center">POST /training-programs</div>
+                <div class="int-cell text-xs text-center text-slate-400">ProgramBuilder, ExerciseDraggable</div>
+                <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                <!-- PHASE 6-9: EXPERIENCE -->
+                <div class="int-cell col-span-4 bg-cyan-400/10 text-cyan-400 font-bold text-xs p-2 mt-4">FASE 6-9:
+                    EXPERIENCIA V 0.9 (ACTUAL)</div>
+
+                <div class="int-cell text-sm font-bold text-white pl-8 border-l-2 border-cyan-400">Inmersive Workout
+                    Player</div>
+                <div class="int-cell text-xs font-mono text-slate-400 text-center">GET /workout-plans/assigned/active
+                </div>
+                <div class="int-cell text-xs text-center text-slate-400">LiveWorkoutScreen, SetTracker</div>
+                <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                <div class="int-cell text-sm font-bold text-white pl-8 border-l-2 border-cyan-400">Smart Swap System
+                </div>
+                <div class="int-cell text-xs font-mono text-slate-400 text-center">GET /exercises/{id}/alternatives
+                </div>
+                <div class="int-cell text-xs text-center text-slate-400">SwapModal, MuscleMatchAlgo</div>
+                <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                <div class="int-cell text-sm font-bold text-white pl-8 border-l-2 border-cyan-400">Compliance Tracking
+                </div>
+                <div class="int-cell text-xs font-mono text-slate-400 text-center">GET /compliance/stats/weekly</div>
+                <div class="int-cell text-xs text-center text-slate-400">WeeklyDotsWidget, StreakCounter</div>
+                <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                <div class="int-cell text-sm font-bold text-white pl-8 border-l-2 border-cyan-400">Sync Manager
+                    (Offline)</div>
+                <div class="int-cell text-xs font-mono text-slate-400 text-center">POST /workouts/session/batch</div>
+                <div class="int-cell text-xs text-center text-slate-400">SyncService, QueueManager</div>
+                <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                <!-- PHASE 10: AI -->
+                <div
+                    class="int-cell col-span-4 bg-purple-500/10 text-purple-400 font-bold text-xs p-2 mt-4 uppercase tracking-tighter">
+                    FASE 10: INTELIGENCIA ARTIFICIAL (COACH V2)</div>
+
+                <div class="int-cell text-sm font-bold text-slate-300 pl-8 border-l-2 border-purple-500">AI Advisor Core
+                </div>
+                <div class="int-cell text-xs font-mono text-slate-500 text-center">POST /ai/analyze-performance</div>
+                <div class="int-cell text-xs text-center text-slate-500">Post-Workout AI Feedback Tile</div>
+                <div class="int-cell justify-center"><span class="status-pill pill-ai">IN PLAN</span></div>
+
+                <div class="int-cell text-sm font-bold text-slate-300 pl-8 border-l-2 border-purple-500">Routine
+                    Generator (LLM)</div>
+                <div class="int-cell text-xs font-mono text-slate-500 text-center">POST /ai/generate-program</div>
+                <div class="int-cell text-xs text-center text-slate-500">ProgramWizard + Chat Interface</div>
+                <div class="int-cell justify-center"><span class="status-pill pill-ai">PROYECTADO</span></div>
+
+                <!-- PHASE 11: SOCIAL -->
+                <div
+                    class="int-cell col-span-4 bg-cyan-500/10 text-cyan-400 font-bold text-xs p-2 mt-4 uppercase tracking-tighter">
+                    FASE 11: SOCIAL & GAMIFICATION</div>
+
+                <div class="int-cell text-sm font-bold text-slate-300 pl-8 border-l-2 border-cyan-400">Social Clans & PR
+                    Feed</div>
+                <div class="int-cell text-xs font-mono text-slate-500 text-center">GET /social/feed/clans</div>
+                <div class="int-cell text-xs text-center text-slate-500">ActivityFeedWidget, SharePR Button</div>
+                <div class="int-cell justify-center"><span class="status-pill pill-wip">PROYECTADO</span></div>
+
+                <div class="int-cell text-sm font-bold text-slate-300 pl-8 border-l-2 border-cyan-400">PvP Challenges
+                </div>
+                <div class="int-cell text-xs font-mono text-slate-500 text-center">POST /social/challenges/start</div>
+                <div class="int-cell text-xs text-center text-slate-500">ChallengeModal, Real-time Leaderboard</div>
+                <div class="int-cell justify-center"><span class="status-pill pill-wip">PROYECTADO</span></div>
+
+                <!-- PHASE 12: NUTRITION -->
+                <div class="int-cell col-span-4 bg-orange-500/10 text-orange-400 font-bold text-xs p-2 mt-4">FASE 12:
+                    NUTRICIÓN & SUPLEMENTACIÓN</div>
+
+                <div class="int-cell text-sm font-bold text-slate-300 pl-8 border-l-2 border-orange-400">Calculadora de
+                    Macros Diarios</div>
+                <div class="int-cell text-xs font-mono text-slate-500 text-center">GET /nutrition/daily-targets</div>
+                <div class="int-cell text-xs text-center text-slate-500">NutritionRingWidget, MacroPieChart</div>
+                <div class="int-cell justify-center"><span class="status-pill pill-nutri">PROYECTADO</span></div>
+
+                <div class="int-cell text-sm font-bold text-slate-300 pl-8 border-l-2 border-orange-400">Integración de
+                    Suplementos</div>
+                <div class="int-cell text-xs font-mono text-slate-500 text-center">GET /nutrition/supplements/search
+                </div>
+                <div class="int-cell text-xs text-center text-slate-500">SupplementStoreView (External API)</div>
+                <div class="int-cell justify-center"><span class="status-pill pill-nutri">PROYECTADO</span></div>
+
+                <!-- PHASE 13: BUSINESS -->
+                <div
+                    class="int-cell col-span-4 bg-emerald-500/10 text-emerald-400 font-bold text-xs p-2 mt-4 uppercase tracking-tighter">
+                    FASE 13: BUSINESS & QUOTAS</div>
+
+                <div class="int-cell text-sm font-bold text-slate-300 pl-8 border-l-2 border-emerald-400">Plan
+                    Management (Quotas)</div>
+                <div class="int-cell text-xs font-mono text-slate-500 text-center">GET /billing/tiers, /user/quotas
+                </div>
+                <div class="int-cell text-xs text-center text-slate-500">UpgradeScreen, UsageIndicator</div>
+                <div class="int-cell justify-center"><span class="status-pill pill-todo">PROYECTADO</span></div>
+
+                <div class="int-cell text-sm font-bold text-slate-300 pl-8 border-l-2 border-emerald-400">Coach
+                    Marketplace (Commissions)</div>
+                <div class="int-cell text-xs font-mono text-slate-500 text-center">POST /marketplace/hire-coach</div>
+                <div class="int-cell text-xs text-center text-slate-500">CoachProfilePublic, HiringFlow</div>
+                <div class="int-cell justify-center"><span class="status-pill pill-todo">PROYECTADO</span></div>
+
+                <div class="int-cell text-sm font-bold text-slate-300 pl-8 border-l-2 border-emerald-400">Partners & Ads
+                    Engine</div>
+                <div class="int-cell text-xs font-mono text-slate-500 text-center">GET /ads/targeted?context=chest_day
+                </div>
+                <div class="int-cell text-xs text-center text-slate-500">AdBannerWidget, AffiliateLinkHandler</div>
+                <div class="int-cell justify-center"><span class="status-pill pill-todo">PROYECTADO</span></div>
+
+            </div>
+        </section>
+
+        <!-- ESTRATEGIA DE NEGOCIO (NUEVA SECCIÓN) -->
+        <section id="business">
+            <h2 class="text-3xl font-black mb-8 text-white flex items-center gap-3">
+                <span class="w-3 h-8 bg-emerald-500"></span>
+                ESTRATEGIA DE NEGOCIO Y MODELO FINTECH
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- SAAS TIERS -->
+                <div class="glass-panel p-6 border-t-2 border-t-emerald-500 h-full flex flex-col">
+                    <div class="w-10 h-10 bg-emerald-500/20 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="credit-card" class="text-emerald-400 w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-black text-lg mb-2 text-white">1. SUSCRIPCIONES (SAAS)</h3>
+                    <ul class="text-xs text-slate-400 leading-relaxed mb-4 flex-grow space-y-2">
+                        <li><strong>Free:</strong> Funciones básicas + Ads.</li>
+                        <li><strong>Pro:</strong> AI Coach (Tokens Limitados).</li>
+                        <li><strong>Elite:</strong> Unlimited AI + Advanced Analytics.</li>
+                    </ul>
+                </div>
+                <!-- MARKETPLACE -->
+                <div class="glass-panel p-6 border-t-2 border-t-emerald-500 h-full flex flex-col">
+                    <div class="w-10 h-10 bg-emerald-500/20 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="briefcase" class="text-emerald-400 w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-black text-lg mb-2 text-white">2. COACH MARKETPLACE</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-4 flex-grow">
+                        Plataforma para que Coaches gestionen sus clientes (SaaS) y sean contratados por nuevos usuarios
+                        (Marketplace). Fee por transacción.
+                    </p>
+                </div>
+                <!-- E-COMMERCE -->
+                <div class="glass-panel p-6 border-t-2 border-t-emerald-500 h-full flex flex-col">
+                    <div class="w-10 h-10 bg-emerald-500/20 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="shopping-bag" class="text-emerald-400 w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-black text-lg mb-2 text-white">3. E-COMMERCE & ADS</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-4 flex-grow">
+                        Publicidad contextual (ej: "Te falta Banco Plano? Cómpralo aquí"). Venta directa de suplementos
+                        y equipo.
+                    </p>
+                </div>
+                <!-- B2B -->
+                <div class="glass-panel p-6 border-t-2 border-t-emerald-500 h-full flex flex-col">
+                    <div class="w-10 h-10 bg-emerald-500/20 rounded-lg flex items-center justify-center mb-4">
+                        <i data-lucide="building-2" class="text-emerald-400 w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-black text-lg mb-2 text-white">4. CORPORATE WELLNESS (B2B)</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-4 flex-grow">
+                        Paquetes empresariales para salud de empleados. Dashboard de impacto y compromiso corporativo.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- BACKEND API MAP (NUEVA SECCIÓN) -->
+        <section id="api-map" class="mb-16">
+            <h2 class="text-3xl font-black mb-8 text-white flex items-center gap-3">
+                <span class="w-3 h-8 bg-[#BFFF04]"></span>
+                BACKEND API MAP (VERIFICADO EN CÓDIGO)
+            </h2>
+
+            <!-- lumio-identity -->
+            <div class="glass-panel p-6 mb-6">
+                <h3 class="tech-font text-cyan-400 mb-4 flex items-center gap-2">
+                    <i data-lucide="shield" class="w-5 h-5"></i>
+                    LUMIO-IDENTITY (Auth, Users, Measurements)
+                </h3>
+                <div class="integration-grid">
+                    <div class="int-cell text-[10px] font-bold text-slate-500 tracking-widest uppercase">ENDPOINT</div>
+                    <div class="int-cell text-[10px] font-bold text-slate-500 tracking-widest uppercase text-center">
+                        MÉTODO</div>
+                    <div class="int-cell text-[10px] font-bold text-slate-500 tracking-widest uppercase text-center">
+                        DESCRIPCIÓN</div>
+                    <div class="int-cell text-[10px] font-bold text-slate-500 tracking-widest uppercase text-center">
+                        ESTADO</div>
+
+                    <div class="int-cell text-xs font-mono text-slate-300">/api/auth/register</div>
+                    <div class="int-cell text-xs text-center text-cyan-400 font-bold">POST</div>
+                    <div class="int-cell text-xs text-center text-slate-400">Registro email/password</div>
+                    <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                    <div class="int-cell text-xs font-mono text-slate-300">/api/auth/login</div>
+                    <div class="int-cell text-xs text-center text-cyan-400 font-bold">POST</div>
+                    <div class="int-cell text-xs text-center text-slate-400">Login JWT</div>
+                    <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                    <div class="int-cell text-xs font-mono text-slate-300">/api/auth/social</div>
+                    <div class="int-cell text-xs text-center text-cyan-400 font-bold">POST</div>
+                    <div class="int-cell text-xs text-center text-slate-400">Social Login (Google, FB)</div>
+                    <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                    <div class="int-cell text-xs font-mono text-slate-300">/api/users/me</div>
+                    <div class="int-cell text-xs text-center text-emerald-400 font-bold">GET</div>
+                    <div class="int-cell text-xs text-center text-slate-400">Perfil del usuario actual</div>
+                    <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                    <div class="int-cell text-xs font-mono text-slate-300">/api/users/profile</div>
+                    <div class="int-cell text-xs text-center text-orange-400 font-bold">PUT</div>
+                    <div class="int-cell text-xs text-center text-slate-400">Update perfil (weight, goals, equipment...)
+                    </div>
+                    <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                    <div class="int-cell text-xs font-mono text-slate-300">/api/users/clients</div>
+                    <div class="int-cell text-xs text-center text-emerald-400 font-bold">GET</div>
+                    <div class="int-cell text-xs text-center text-slate-400">Clientes del coach autenticado</div>
+                    <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                    <div class="int-cell text-xs font-mono text-slate-300">/api/coach/clients</div>
+                    <div class="int-cell text-xs text-center text-emerald-400 font-bold">GET</div>
+                    <div class="int-cell text-xs text-center text-yellow-400">⚠️ Mock: devuelve TODOS los athletes</div>
+                    <div class="int-cell justify-center"><span class="status-pill pill-wip">MOCK</span></div>
+
+                    <div class="int-cell text-xs font-mono text-slate-300">/api/admin/dashboard/stats</div>
+                    <div class="int-cell text-xs text-center text-emerald-400 font-bold">GET</div>
+                    <div class="int-cell text-xs text-center text-yellow-400">⚠️ Mock: datos hardcoded</div>
+                    <div class="int-cell justify-center"><span class="status-pill pill-wip">MOCK</span></div>
+
+                    <div class="int-cell text-xs font-mono text-slate-300">/api/measurements</div>
+                    <div class="int-cell text-xs text-center text-cyan-400 font-bold">GET/POST</div>
+                    <div class="int-cell text-xs text-center text-slate-400">CRUD mediciones corporales</div>
+                    <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+                </div>
+            </div>
+
+            <!-- lumio-training -->
+            <div class="glass-panel p-6 mb-6">
+                <h3 class="tech-font text-[#BFFF04] mb-4 flex items-center gap-2">
+                    <i data-lucide="dumbbell" class="w-5 h-5"></i>
+                    LUMIO-TRAINING (Exercises, Programs, Workouts, Sessions)
+                </h3>
+                <div class="integration-grid">
+                    <div class="int-cell text-[10px] font-bold text-slate-500 tracking-widest uppercase">ENDPOINT</div>
+                    <div class="int-cell text-[10px] font-bold text-slate-500 tracking-widest uppercase text-center">
+                        MÉTODO</div>
+                    <div class="int-cell text-[10px] font-bold text-slate-500 tracking-widest uppercase text-center">
+                        DESCRIPCIÓN</div>
+                    <div class="int-cell text-[10px] font-bold text-slate-500 tracking-widest uppercase text-center">
+                        ESTADO</div>
+
+                    <div class="int-cell text-xs font-mono text-slate-300">/api/exercises</div>
+                    <div class="int-cell text-xs text-center text-emerald-400 font-bold">GET</div>
+                    <div class="int-cell text-xs text-center text-slate-400">Catálogo (filtro por category)</div>
+                    <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                    <div class="int-cell text-xs font-mono text-slate-300">/api/exercises</div>
+                    <div class="int-cell text-xs text-center text-cyan-400 font-bold">POST/PUT/DEL</div>
+                    <div class="int-cell text-xs text-center text-slate-400">CRUD completo ejercicios</div>
+                    <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                    <div class="int-cell text-xs font-mono text-slate-300">/api/exercises/{id}/alternatives</div>
+                    <div class="int-cell text-xs text-center text-emerald-400 font-bold">GET</div>
+                    <div class="int-cell text-xs text-center text-slate-400">Ejercicios alternativos (Smart Swap)</div>
+                    <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                    <div class="int-cell text-xs font-mono text-slate-300">/api/programs/active/{userId}</div>
+                    <div class="int-cell text-xs text-center text-emerald-400 font-bold">GET</div>
+                    <div class="int-cell text-xs text-center text-slate-400">Programa activo con status</div>
+                    <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                    <div class="int-cell text-xs font-mono text-slate-300">/api/programs</div>
+                    <div class="int-cell text-xs text-center text-cyan-400 font-bold">GET/POST</div>
+                    <div class="int-cell text-xs text-center text-slate-400">CRUD programas + templates</div>
+                    <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                    <div class="int-cell text-xs font-mono text-slate-300">/api/programs/ai-generated</div>
+                    <div class="int-cell text-xs text-center text-cyan-400 font-bold">POST</div>
+                    <div class="int-cell text-xs text-center text-slate-400">Guardar plan generado por IA</div>
+                    <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                    <div class="int-cell text-xs font-mono text-slate-300">/api/programs/compliance/{clientId}</div>
+                    <div class="int-cell text-xs text-center text-emerald-400 font-bold">GET</div>
+                    <div class="int-cell text-xs text-center text-slate-400">Compliance semanal</div>
+                    <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                    <div class="int-cell text-xs font-mono text-slate-300">/api/programs/recommendations/today/{id}
+                    </div>
+                    <div class="int-cell text-xs text-center text-emerald-400 font-bold">GET</div>
+                    <div class="int-cell text-xs text-center text-slate-400">Recomendación del día</div>
+                    <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                    <div class="int-cell text-xs font-mono text-slate-300">/api/programs/clients/{id}/push</div>
+                    <div class="int-cell text-xs text-center text-cyan-400 font-bold">POST</div>
+                    <div class="int-cell text-xs text-center text-yellow-400">⚠️ Mock: sin FCM real</div>
+                    <div class="int-cell justify-center"><span class="status-pill pill-wip">MOCK</span></div>
+
+                    <div class="int-cell text-xs font-mono text-slate-300">/api/workouts/start</div>
+                    <div class="int-cell text-xs text-center text-cyan-400 font-bold">POST</div>
+                    <div class="int-cell text-xs text-center text-slate-400">Iniciar sesión de entrenamiento</div>
+                    <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                    <div class="int-cell text-xs font-mono text-slate-300">/api/workouts/{sessionId}/log</div>
+                    <div class="int-cell text-xs text-center text-cyan-400 font-bold">POST</div>
+                    <div class="int-cell text-xs text-center text-slate-400">Registrar set (weight, reps, RPE)</div>
+                    <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                    <div class="int-cell text-xs font-mono text-slate-300">/api/workouts/{sessionId}/finish</div>
+                    <div class="int-cell text-xs text-center text-cyan-400 font-bold">POST</div>
+                    <div class="int-cell text-xs text-center text-slate-400">Finalizar + AI motivation</div>
+                    <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                    <div class="int-cell text-xs font-mono text-slate-300">/api/workouts/exercises/{id}/last-performance
+                    </div>
+                    <div class="int-cell text-xs text-center text-emerald-400 font-bold">GET</div>
+                    <div class="int-cell text-xs text-center text-slate-400">Última performance por ejercicio</div>
+                    <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+                </div>
+            </div>
+
+            <!-- lumio-ai -->
+            <div class="glass-panel p-6">
+                <h3 class="tech-font text-purple-400 mb-4 flex items-center gap-2">
+                    <i data-lucide="bot" class="w-5 h-5"></i>
+                    LUMIO-AI (OpenAI Integration)
+                </h3>
+                <div class="integration-grid">
+                    <div class="int-cell text-[10px] font-bold text-slate-500 tracking-widest uppercase">ENDPOINT</div>
+                    <div class="int-cell text-[10px] font-bold text-slate-500 tracking-widest uppercase text-center">
+                        MÉTODO</div>
+                    <div class="int-cell text-[10px] font-bold text-slate-500 tracking-widest uppercase text-center">
+                        DESCRIPCIÓN</div>
+                    <div class="int-cell text-[10px] font-bold text-slate-500 tracking-widest uppercase text-center">
+                        ESTADO</div>
+
+                    <div class="int-cell text-xs font-mono text-slate-300">/api/ai/chat</div>
+                    <div class="int-cell text-xs text-center text-cyan-400 font-bold">POST</div>
+                    <div class="int-cell text-xs text-center text-slate-400">Chat con AI Coach (OpenAI GPT)</div>
+                    <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+
+                    <div class="int-cell text-xs font-mono text-slate-300">/api/ai/generate-plan</div>
+                    <div class="int-cell text-xs text-center text-cyan-400 font-bold">POST</div>
+                    <div class="int-cell text-xs text-center text-slate-400">Generar plan de entrenamiento con IA</div>
+                    <div class="int-cell justify-center"><span class="status-pill pill-done">DONE</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GAP ANALYSIS (NUEVA SECCIÓN) -->
+        <section id="gaps" class="mb-16">
+            <h2 class="text-3xl font-black mb-8 text-white flex items-center gap-3">
+                <span class="w-3 h-8 bg-red-500"></span>
+                ANÁLISIS DE BRECHAS (REALIDAD vs VISIÓN)
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Gap 1: Social -->
+                <div class="glass-panel p-6 border-l-4 border-l-red-500">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i data-lucide="users" class="text-red-400 w-5 h-5"></i>
+                        <h4 class="font-black text-white">Social/Community Feed</h4>
+                    </div>
+                    <p class="text-xs text-slate-400 mb-3">No hay entidades (Post, Comment, Like, Clan) ni endpoints. La
+                        pantalla actual es un mockup estático con datos hardcoded.</p>
+                    <div class="flex gap-2">
+                        <span class="status-pill"
+                            style="background:rgba(255,0,85,0.1);color:#FF0055;border:1px solid rgba(255,0,85,0.2)">BACKEND
+                            ❌</span>
+                        <span class="status-pill pill-wip">FRONTEND ⚠️</span>
+                    </div>
+                </div>
+
+                <!-- Gap 2: Push -->
+                <div class="glass-panel p-6 border-l-4 border-l-red-500">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i data-lucide="bell" class="text-red-400 w-5 h-5"></i>
+                        <h4 class="font-black text-white">Push Notifications (FCM)</h4>
+                    </div>
+                    <p class="text-xs text-slate-400 mb-3">Endpoint mock que devuelve un string. No hay integración
+                        Firebase Cloud Messaging real. Vital para nudges y retención.</p>
+                    <div class="flex gap-2">
+                        <span class="status-pill pill-wip">MOCK</span>
+                    </div>
+                </div>
+
+                <!-- Gap 3: Nutrition -->
+                <div class="glass-panel p-6 border-l-4 border-l-orange-500">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i data-lucide="apple" class="text-orange-400 w-5 h-5"></i>
+                        <h4 class="font-black text-white">Nutrición</h4>
+                    </div>
+                    <p class="text-xs text-slate-400 mb-3">No existe módulo, ni entidades, ni UI. Diferenciador clave
+                        para la visión Lumio. Requiere lumio-nutrition completo.</p>
+                    <div class="flex gap-2">
+                        <span class="status-pill"
+                            style="background:rgba(255,0,85,0.1);color:#FF0055;border:1px solid rgba(255,0,85,0.2)">NO
+                            EXISTE</span>
+                    </div>
+                </div>
+
+                <!-- Gap 4: Payments -->
+                <div class="glass-panel p-6 border-l-4 border-l-red-500">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i data-lucide="credit-card" class="text-red-400 w-5 h-5"></i>
+                        <h4 class="font-black text-white">Pagos / Suscripciones</h4>
+                    </div>
+                    <p class="text-xs text-slate-400 mb-3">Sin Stripe ni MercadoPago. Sin tiers (Free/Pro/Elite). Sin
+                        billing UI. Bloquea monetización.</p>
+                    <div class="flex gap-2">
+                        <span class="status-pill"
+                            style="background:rgba(255,0,85,0.1);color:#FF0055;border:1px solid rgba(255,0,85,0.2)">NO
+                            EXISTE</span>
+                    </div>
+                </div>
+
+                <!-- Gap 5: Coach-Client -->
+                <div class="glass-panel p-6 border-l-4 border-l-yellow-500">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i data-lucide="link" class="text-yellow-400 w-5 h-5"></i>
+                        <h4 class="font-black text-white">Coach-Client Relationship</h4>
+                    </div>
+                    <p class="text-xs text-slate-400 mb-3">CoachController.getClients() devuelve TODOS los athletes sin
+                        filtrar por coach. No hay relación coach→client real.</p>
+                    <div class="flex gap-2">
+                        <span class="status-pill pill-wip">MOCK</span>
+                    </div>
+                </div>
+
+                <!-- Gap 6: MediaPipe -->
+                <div class="glass-panel p-6 border-l-4 border-l-purple-500">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i data-lucide="scan" class="text-purple-400 w-5 h-5"></i>
+                        <h4 class="font-black text-white">Visión Artificial (MediaPipe)</h4>
+                    </div>
+                    <p class="text-xs text-slate-400 mb-3">Killer feature planificada. Corrección de técnica en tiempo
+                        real con pose estimation. Requiere integración Flutter + TFLite.</p>
+                    <div class="flex gap-2">
+                        <span class="status-pill pill-ai">FASE FUTURA</span>
+                    </div>
+                </div>
+
+                <!-- Gap 7: Photos -->
+                <div class="glass-panel p-6 border-l-4 border-l-yellow-500">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i data-lucide="camera" class="text-yellow-400 w-5 h-5"></i>
+                        <h4 class="font-black text-white">Fotos de Progreso</h4>
+                    </div>
+                    <p class="text-xs text-slate-400 mb-3">No hay storage (S3/Cloudflare). Solo placeholder en Profile.
+                        Ghost overlay feature planificada pero sin implementar.</p>
+                    <div class="flex gap-2">
+                        <span class="status-pill"
+                            style="background:rgba(255,0,85,0.1);color:#FF0055;border:1px solid rgba(255,0,85,0.2)">NO
+                            EXISTE</span>
+                    </div>
+                </div>
+
+                <!-- Gap 8: AI v2 -->
+                <div class="glass-panel p-6 border-l-4 border-l-purple-500">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i data-lucide="brain" class="text-purple-400 w-5 h-5"></i>
+                        <h4 class="font-black text-white">AI Coach v2 (RAG)</h4>
+                    </div>
+                    <p class="text-xs text-slate-400 mb-3">Chat funcional pero genérico. Sin RAG architecture, sin
+                        memory, sin context-awareness, sin auto-adjustment de programas.</p>
+                    <div class="flex gap-2">
+                        <span class="status-pill pill-wip">PARCIAL</span>
+                    </div>
+                </div>
+
+                <!-- Gap 9: Wearables -->
+                <div class="glass-panel p-6 border-l-4 border-l-purple-500">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i data-lucide="watch" class="text-purple-400 w-5 h-5"></i>
+                        <h4 class="font-black text-white">Wearables Integration</h4>
+                    </div>
+                    <p class="text-xs text-slate-400 mb-3">Sin HealthKit ni Google Health Connect. No hay sync de HR,
+                        sueño, pasos. Importante para recovery tracking.</p>
+                    <div class="flex gap-2">
+                        <span class="status-pill pill-ai">FASE FUTURA</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DEVELOPMENT ROADMAP V2 (NUEVA SECCIÓN) -->
+        <section id="roadmap-v2" class="mb-16">
+            <h2 class="text-3xl font-black mb-8 text-white flex items-center gap-3">
+                <span class="w-3 h-8 bg-[#BFFF04]"></span>
+                ROADMAP DE DESARROLLO v2 (EFICIENTE)
+            </h2>
+            <div class="space-y-6">
+
+                <!-- FASE A -->
+                <div class="glass-panel p-6 border-l-4 border-l-[#BFFF04]">
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <h3 class="font-black text-xl text-white">FASE A: FUNDAMENTOS FALTANTES</h3>
+                            <p class="text-xs text-slate-400 mt-1">Cerrar brechas que bloquean features posteriores</p>
+                        </div>
+                        <div class="flex gap-2 items-center">
+                            <span class="text-sm font-bold text-[#BFFF04]">2-3 SEMANAS</span>
+                            <span class="status-pill pill-todo">SIGUIENTE</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-300">
+                        <div class="flex items-start gap-2">
+                            <span class="text-[#BFFF04] mt-1">▸</span>
+                            <span><strong>Coach-Client real:</strong> Filtrar clientes por coach autenticado + endpoint
+                                assign-coach</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-[#BFFF04] mt-1">▸</span>
+                            <span><strong>Admin Dashboard real:</strong> Queries reales a repos, KPIs dinámicos</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-[#BFFF04] mt-1">▸</span>
+                            <span><strong>Perfil completo:</strong> birthDate, foto de perfil con Cloudflare
+                                R2/S3</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-[#BFFF04] mt-1">▸</span>
+                            <span><strong>Push Notifications:</strong> Módulo lumio-notification con FCM SDK</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FASE B -->
+                <div class="glass-panel p-6 border-l-4 border-l-cyan-400">
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <h3 class="font-black text-xl text-white">FASE B: SOCIAL & ENGAGEMENT</h3>
+                            <p class="text-xs text-slate-400 mt-1">Crear la zona social que motive a los usuarios</p>
+                        </div>
+                        <div class="flex gap-2 items-center">
+                            <span class="text-sm font-bold text-cyan-400">3-4 SEMANAS</span>
+                            <span class="status-pill pill-todo">PLAN</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-300">
+                        <div class="flex items-start gap-2">
+                            <span class="text-cyan-400 mt-1">▸</span>
+                            <span><strong>Social Feed real:</strong> Módulo lumio-social (Post, Comment, Like,
+                                Follow)</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-cyan-400 mt-1">▸</span>
+                            <span><strong>PRs & Achievements:</strong> Detección automática de récords + badges</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-cyan-400 mt-1">▸</span>
+                            <span><strong>Gamification:</strong> Streaks mejorados, XP system, weekly challenges</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-cyan-400 mt-1">▸</span>
+                            <span><strong>Fotos de progreso:</strong> Upload + ghost overlay para comparación</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FASE C -->
+                <div class="glass-panel p-6 border-l-4 border-l-purple-500">
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <h3 class="font-black text-xl text-white">FASE C: AI COACH v2</h3>
+                            <p class="text-xs text-slate-400 mt-1">IA contextual y útil, no solo chat</p>
+                        </div>
+                        <div class="flex gap-2 items-center">
+                            <span class="text-sm font-bold text-purple-400">2-3 SEMANAS</span>
+                            <span class="status-pill pill-ai">AI</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-300">
+                        <div class="flex items-start gap-2">
+                            <span class="text-purple-400 mt-1">▸</span>
+                            <span><strong>RAG Architecture:</strong> pgvector + catálogo indexado + historial
+                                contextual</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-purple-400 mt-1">▸</span>
+                            <span><strong>Auto-Adjustment:</strong> Ajuste de cargas por RPE trends +
+                                rescheduling</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-purple-400 mt-1">▸</span>
+                            <span><strong>Proactive Insights:</strong> "Tu volumen de pecho subió 15% esta
+                                semana"</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-purple-400 mt-1">▸</span>
+                            <span><strong>Fatigue Detection:</strong> Alertas de sobreentrenamiento basadas en
+                                datos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FASE D -->
+                <div class="glass-panel p-6 border-l-4 border-l-orange-500">
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <h3 class="font-black text-xl text-white">FASE D: NUTRICIÓN MVP</h3>
+                            <p class="text-xs text-slate-400 mt-1">Módulo de nutrición integrado con IA</p>
+                        </div>
+                        <div class="flex gap-2 items-center">
+                            <span class="text-sm font-bold text-orange-400">3-4 SEMANAS</span>
+                            <span class="status-pill pill-nutri">NUTRI</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-300">
+                        <div class="flex items-start gap-2">
+                            <span class="text-orange-400 mt-1">▸</span>
+                            <span><strong>lumio-nutrition:</strong> MealPlan, MealLog, Food, MacroTarget entities</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-orange-400 mt-1">▸</span>
+                            <span><strong>AI Macros:</strong> Targets automáticos basados en goal + actividad</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FASE E -->
+                <div class="glass-panel p-6 border-l-4 border-l-emerald-500">
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <h3 class="font-black text-xl text-white">FASE E: MONETIZACIÓN</h3>
+                            <p class="text-xs text-slate-400 mt-1">Infraestructura de pagos y suscripciones</p>
+                        </div>
+                        <div class="flex gap-2 items-center">
+                            <span class="text-sm font-bold text-emerald-400">2-3 SEMANAS</span>
+                            <span class="status-pill pill-todo">PLAN</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-300">
+                        <div class="flex items-start gap-2">
+                            <span class="text-emerald-400 mt-1">▸</span>
+                            <span><strong>Stripe/MercadoPago:</strong> Integración con router de pagos regional</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-emerald-400 mt-1">▸</span>
+                            <span><strong>Tiers:</strong> Free / Pro / Elite con quotas de IA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTENIDO MULTIMEDIA (NUEVA SECCIÓN) -->
+        <section id="content" class="mb-16">
+            <h2 class="text-3xl font-black mb-8 text-white flex items-center gap-3">
+                <span class="w-3 h-8 bg-orange-500"></span>
+                ESTRATEGIA DE CONTENIDO MULTIMEDIA FITNESS
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                <!-- Fase 1 Content -->
+                <div class="glass-panel p-6 border-t-2 border-t-orange-500">
+                    <h3 class="font-black text-lg mb-4 text-white flex items-center gap-2">
+                        <i data-lucide="video" class="text-orange-400 w-5 h-5"></i>
+                        FASE 1: CONTENIDO BASE (Semanas 1-4)
+                    </h3>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-start gap-2">
+                            <span class="text-orange-400 mt-1">●</span>
+                            <span><strong>50 Videos demostrativos:</strong> 15-30s loop, fondo oscuro, marca
+                                Lumio</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-orange-400 mt-1">●</span>
+                            <span><strong>50 GIFs animados:</strong> Desde video, 480px, <2MB, para previews</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-orange-400 mt-1">●</span>
+                            <span><strong>15 Mapas musculares:</strong> Estilo anatómico con colores Lumio, generados
+                                con IA</span>
+                        </li>
+                    </ul>
+                    <div class="mt-4 p-3 bg-black/40 rounded text-xs font-mono text-orange-400">
+                        Grupos: Pecho(5) • Espalda(5) • Piernas(6) • Hombros(4) • Brazos(5) • Core(4) • Funcional(4) •
+                        Movilidad(3) • Cardio(4)
+                    </div>
+                </div>
+
+                <!-- Fase 2 Content -->
+                <div class="glass-panel p-6 border-t-2 border-t-orange-500">
+                    <h3 class="font-black text-lg mb-4 text-white flex items-center gap-2">
+                        <i data-lucide="film" class="text-orange-400 w-5 h-5"></i>
+                        FASE 2: CONTENIDO PREMIUM (Semanas 5-12)
+                    </h3>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-start gap-2">
+                            <span class="text-orange-400 mt-1">●</span>
+                            <span><strong>20 Videos educativos:</strong> "Cómo hacer Deadlift seguro" (2-3 min, voz +
+                                overlay)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-orange-400 mt-1">●</span>
+                            <span><strong>10 Guías de nutrición:</strong> Infografías de macros, meal prep,
+                                hidratación</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-orange-400 mt-1">●</span>
+                            <span><strong>10 Rutinas guiadas:</strong> "Full body 30 min" con coach en cámara</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-orange-400 mt-1">●</span>
+                            <span><strong>30 Stories/Reels:</strong> Tips rápidos, PRs, motivación para redes +
+                                in-app</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Production Setup -->
+                <div class="glass-panel p-6 border-t-2 border-t-cyan-400">
+                    <h3 class="font-black text-lg mb-4 text-white flex items-center gap-2">
+                        <i data-lucide="settings" class="text-cyan-400 w-5 h-5"></i>
+                        SETUP DE PRODUCCIÓN
+                    </h3>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li>📹 <strong>Cámara:</strong> iPhone 15 Pro (4K 60fps)</li>
+                        <li>🎤 <strong>Audio:</strong> Lavalier wireless</li>
+                        <li>💡 <strong>Luz:</strong> 2 LED panels + ring light</li>
+                        <li>🎬 <strong>Post:</strong> DaVinci Resolve / CapCut Pro</li>
+                        <li>☁️ <strong>Hosting:</strong> Cloudflare Stream / Mux Video</li>
+                        <li>🎨 <strong>Brand:</strong> Tonos oscuros + neon green Lumio</li>
+                    </ul>
+                </div>
+
+                <!-- AI Content -->
+                <div class="glass-panel p-6 border-t-2 border-t-purple-500">
+                    <h3 class="font-black text-lg mb-4 text-white flex items-center gap-2">
+                        <i data-lucide="sparkles" class="text-purple-400 w-5 h-5"></i>
+                        CONTENIDO GENERADO POR IA
+                    </h3>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li>🖼️ <strong>Imágenes anatómicas:</strong> DALL-E / Midjourney + retoque</li>
+                        <li>📸 <strong>Thumbnails:</strong> IA + edición manual por ejercicio</li>
+                        <li>📝 <strong>Textos educativos:</strong> GPT-4 + review de coach profesional</li>
+                        <li>📊 <strong>Infografías:</strong> Canva + IA para nutrición y comparativas</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- STACK TECNOLÓGICO RESTORED -->
+        <section class="card mt-16 p-8 border-t border-white/10">
+            <h3 class="tech-font text-white mb-6">INFRAESTRUCTURA & STACK</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+                <div>
+                    <h4 class="font-bold text-[#BFFF04] mb-2 uppercase">Backend (Data Tower)</h4>
+                    <ul class="space-y-1 text-slate-400">
+                        <li>• Language: <strong>Kotlin (JDK 17+)</strong></li>
+                        <li>• Framework: <strong>Spring Boot 3.4.x</strong> (Modular Monolith)</li>
+                        <li>• Database: <strong>PostgreSQL 15</strong> (Dockerized)</li>
+                        <li>• ORM: <strong>Hibernate 6</strong> (JPA)</li>
+                        <li>• Security: <strong>Spring Security + JWT</strong></li>
+                        <li>• AI: <strong>OpenAI API</strong> (GPT-4)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-cyan-400 mb-2 uppercase">Frontend (Client)</h4>
+                    <ul class="space-y-1 text-slate-400">
+                        <li>• Framework: <strong>Flutter 3.x</strong> (Dart 3)</li>
+                        <li>• State: <strong>Provider + ChangeNotifier</strong></li>
+                        <li>• Local DB: <strong>Hive</strong> (NoSQL)</li>
+                        <li>• HTTP: <strong>Dio Interceptors</strong> (Token Refresh)</li>
+                        <li>• Fonts: <strong>Google Fonts</strong> (Inter, Outfit)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-purple-400 mb-2 uppercase">Backend Modules (8)</h4>
+                    <ul class="space-y-1 text-slate-400">
+                        <li>• <strong>lumio-app</strong>: Entry point & glue code</li>
+                        <li>• <strong>lumio-core</strong>: Shared enums & domain</li>
+                        <li>• <strong>lumio-identity</strong>: Auth, Users, Roles</li>
+                        <li>• <strong>lumio-training</strong>: Programs, Workouts, Sessions</li>
+                        <li>• <strong>lumio-nutrition</strong>: Meals, Macros, Supplements</li>
+                        <li>• <strong>lumio-social</strong>: Posts, Feed, Achievements</li>
+                        <li>• <strong>lumio-billing</strong>: Subscriptions, Payments</li>
+                        <li>• <strong>lumio-ai</strong>: OpenAI Chat & Plan Gen</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- THEME SYSTEM (NUEVA SECCIÓN) -->
+        <section id="themes" class="mb-16 mt-32">
+            <h2 class="text-3xl font-black mb-8 text-white flex items-center gap-3">
+                <span class="w-3 h-8 bg-gradient-to-b from-purple-500 to-cyan-400"></span>
+                SISTEMA DE TEMAS DINÁMICO
+            </h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Palettes -->
+                <div class="glass-panel p-8">
+                    <h3 class="tech-font text-slate-500 mb-6">6 PALETAS DE COLOR</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-3 rounded-lg bg-white/5">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#BFFF04] to-[#00F0FF] shadow-[0_0_15px_rgba(191,255,4,0.3)]"></div>
+                            <div>
+                                <span class="font-bold text-white">🟣 Cyberpunk Neon</span>
+                                <span class="text-xs text-slate-500 ml-2">#BFFF04 + #00F0FF</span>
+                            </div>
+                            <span class="status-pill pill-done ml-auto">DEFAULT</span>
+                        </div>
+                        <div class="flex items-center gap-4 p-3 rounded-lg bg-white/5">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#00D4FF] to-[#00FFC8] shadow-[0_0_15px_rgba(0,212,255,0.3)]"></div>
+                            <div>
+                                <span class="font-bold text-white">🔵 Ocean Pulse</span>
+                                <span class="text-xs text-slate-500 ml-2">#00D4FF + #00FFC8</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-3 rounded-lg bg-white/5">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#FF6B00] to-[#FFD600] shadow-[0_0_15px_rgba(255,107,0,0.3)]"></div>
+                            <div>
+                                <span class="font-bold text-white">🟠 Solar Flare</span>
+                                <span class="text-xs text-slate-500 ml-2">#FF6B00 + #FFD600</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-3 rounded-lg bg-white/5">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#39FF14] to-[#00FFAB] shadow-[0_0_15px_rgba(57,255,20,0.3)]"></div>
+                            <div>
+                                <span class="font-bold text-white">🌿 Matrix Green</span>
+                                <span class="text-xs text-slate-500 ml-2">#39FF14 + #00FFAB</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-3 rounded-lg bg-white/5">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#FF2D55] to-[#FF6B9D] shadow-[0_0_15px_rgba(255,45,85,0.3)]"></div>
+                            <div>
+                                <span class="font-bold text-white">🔴 Blood Moon</span>
+                                <span class="text-xs text-slate-500 ml-2">#FF2D55 + #FF6B9D</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-3 rounded-lg bg-white/5">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#E0E0E0] to-[#00FBFF] shadow-[0_0_15px_rgba(224,224,224,0.3)]"></div>
+                            <div>
+                                <span class="font-bold text-white">💎 Platinum Edge</span>
+                                <span class="text-xs text-slate-500 ml-2">#E0E0E0 + #00FBFF</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features -->
+                <div class="space-y-6">
+                    <div class="glass-panel p-6 border-l-4 border-l-[#BFFF04]">
+                        <h4 class="font-black text-lg mb-2">🌗 Dark / Light Mode</h4>
+                        <p class="text-sm text-slate-400 mb-3">Toggle entre Dark Mode (glassmorphism oscuro) y Light Mode (fondos blancos, sombras sutiles). Cada pantalla se adapta automáticamente con colores de texto, cards, y overlays condicionales.</p>
+                        <div class="flex gap-2">
+                            <span class="status-pill pill-done">DONE</span>
+                            <span class="status-pill pill-done">53 FILES ADAPTED</span>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-6 border-l-4 border-l-cyan-400">
+                        <h4 class="font-black text-lg mb-2">⚡ Cambio en Tiempo Real</h4>
+                        <p class="text-sm text-slate-400 mb-3">Consumer&lt;ThemeProvider&gt; en MainNavigationScreen fuerza rebuild inmediato de todas las pantallas al cambiar tema. Sin necesidad de reiniciar la app.</p>
+                        <div class="flex gap-2">
+                            <span class="status-pill pill-done">DONE</span>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-6 border-l-4 border-l-purple-500">
+                        <h4 class="font-black text-lg mb-2">💾 Persistencia</h4>
+                        <p class="text-sm text-slate-400 mb-3">SharedPreferences guarda la paleta seleccionada y el modo dark/light. Al reiniciar la app se restaura la preferencia del usuario.</p>
+                        <div class="flex gap-2">
+                            <span class="status-pill pill-done">DONE</span>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-6 border-l-4 border-l-orange-400">
+                        <h4 class="font-black text-lg mb-2">🏗️ Arquitectura</h4>
+                        <div class="bg-black/40 p-3 rounded font-mono text-xs text-slate-400">
+                            ThemeProvider (ChangeNotifier)<br>
+                            ├── 6 LumioPalette instances<br>
+                            ├── isDarkMode: bool<br>
+                            ├── currentPalette: LumioPalette<br>
+                            └── LumioTheme (static getters → reactive colors)<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;├── isDark, backgroundDark, cardDark<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;├── textMain, textSecondary<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;├── surfaceOverlay, subtleBorder<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;└── primaryNeon, secondaryNeon
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOURCE CODE (NUEVA SECCIÓN) -->
+        <section id="source" class="mb-16">
+            <h2 class="text-3xl font-black mb-8 text-white flex items-center gap-3">
+                <span class="w-3 h-8 bg-white"></span>
+                SOURCE CODE (GITHUB PRIVADO)
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="glass-panel p-6 border-t-4 border-t-[#BFFF04]">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-[#BFFF04]/20 rounded-lg flex items-center justify-center">
+                            <i data-lucide="server" class="text-[#BFFF04] w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-black text-lg text-white">lumio-backend</h3>
+                            <p class="text-xs text-slate-500">Spring Boot + Kotlin • 8 Módulos</p>
+                        </div>
+                        <span class="status-pill pill-done ml-auto">PRIVATE</span>
+                    </div>
+                    <a href="https://github.com/FelipeIzquierdo/lumio-backend" target="_blank"
+                        class="block text-sm text-[#BFFF04] hover:underline font-mono mb-3">
+                        github.com/FelipeIzquierdo/lumio-backend →
+                    </a>
+                    <div class="text-xs text-slate-400 space-y-1">
+                        <p>• Monolito modular con 8 submódulos Gradle</p>
+                        <p>• PostgreSQL 15 + Hibernate + Spring Security</p>
+                        <p>• OpenAI integration para AI Coach</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-6 border-t-4 border-t-cyan-400">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-cyan-400/20 rounded-lg flex items-center justify-center">
+                            <i data-lucide="smartphone" class="text-cyan-400 w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-black text-lg text-white">lumio-frontend</h3>
+                            <p class="text-xs text-slate-500">Flutter 3.x • 9 Feature Modules</p>
+                        </div>
+                        <span class="status-pill pill-done ml-auto">PRIVATE</span>
+                    </div>
+                    <a href="https://github.com/FelipeIzquierdo/lumio-frontend" target="_blank"
+                        class="block text-sm text-cyan-400 hover:underline font-mono mb-3">
+                        github.com/FelipeIzquierdo/lumio-frontend →
+                    </a>
+                    <div class="text-xs text-slate-400 space-y-1">
+                        <p>• Cross-platform: Web, Android, iOS</p>
+                        <p>• Provider + ChangeNotifier state management</p>
+                        <p>• 6 paletas + Dark/Light mode dinámico</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-panel p-4 mt-6 border-l-4 border-l-yellow-500">
+                <p class="text-xs text-yellow-400 font-bold flex items-center gap-2">
+                    <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                    NOTA: Para push desde máquina con SSH del trabajo, usar: <code class="bg-black/40 px-2 py-1 rounded ml-2">bash docs/push-lumio.sh "commit message"</code>
+                </p>
+            </div>
+        </section>
+
+        <footer class="border-t border-white/10 mt-20 py-12 text-center">
+            <p class="text-[10px] tech-font text-slate-600 mb-2">LUMIO MOTION SYSTEMS INC.</p>
+            <p class="text-xs text-slate-500">Este documento es el <strong>Centro de Verdad</strong> del proyecto.
+                Versión Completa.</p>
+        </footer>
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
